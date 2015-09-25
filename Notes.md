@@ -46,4 +46,14 @@
 * Note that there are both logical paths and physical paths
 * There are top level scopes for actor paths
 * deadLetter is a dead letter actor, which is where all messages send to stopped or non-existing actors are re-routed.
+* Actors can switch behavior by using the Become method
+* Actors can stash messages for later processing. If put in mailboxes, they are saved in case of a restart.
+* To complete a Task with an exception you need to send a Failure message to the sender. This is not done automatically when an actor throws an exception while processing a message.
+* If for a message, there is no sender, then the sender defaults to a 'dead letter' actor ref.
+* You can also send an actor a poison pill message which will stop the actor when the message is processed.
+* There is a gracefull stop.
+* You can kill an actor by sending a Kill message. This will cause the actor to throw a ActorKilledException triggering a failure. The actor sill suspend operation and its supervisor will be asked how to handle the failure.
+* When an exception happens, the message is lost. It is not re-tried.
+ * Nothing happens to the mailbox
+ * The actor is suspended and the supervision process is started.
  
