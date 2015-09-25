@@ -34,3 +34,16 @@
 * Actors change their internal state based on the content of messages
 * Message passing is not a new idea
  * But the idea of passing messages asynchronously is
+* Since everything is a message, actors can keep a history of their function calls
+* There are actors created by default
+ * User, system and root guardians
+* Bubble-walker is the name of the root guardian
+ * Since it is not a real actor
+* Lifecycle monitoring is called Death Watch in Akka
+* Each actor may monitor any other actor
+ * Can only react to actor's termination
+* Remember the difference between ActorOf and ActorSelection
+* Note that there are both logical paths and physical paths
+* There are top level scopes for actor paths
+* deadLetter is a dead letter actor, which is where all messages send to stopped or non-existing actors are re-routed.
+ 
