@@ -56,4 +56,26 @@
 * When an exception happens, the message is lost. It is not re-tried.
  * Nothing happens to the mailbox
  * The actor is suspended and the supervision process is started.
+* Initialization 
+ * Constructor
+  * Invoked for every incarnation of the actor
+  * But there are cases when one would like to avoid reinitializing internals on restart.
+ * PreStart
+  * Can be used to run behavior once (by overriding the PostRestart method)
+ * Via message passing
+  * Use Become and finite state-machine for actor initialization
+  * Can also use Stash functionality to make sure no messages are lost
+  * Should use other patterns first
+* What are Props? A configuration class to specify options for the creation of actors
+ * Patterns for creation seem to resemble factories
+* Hierarchy of actors should be created to fit the logical failure-handling struture of the application
+* Name parameters are optional but you should preferably name your actors
+ * Name is used in log messages
+* Actor type dependencies can only be of a transient nature
+* When injecting dependecies into actor, using singleton or transient scope is fine
+* A router is a special type of actor whose job is to route messages to other actors called routees
+* By default, pool routers use a custom strategy that only returns Escalate for all exceptions, the router supervising the failing worker will then escalate to it's own parent, if the parent of the router decides to restart the router, all the pool workers will also be recreated as a result.
+* There are also group routers which do not create their own children
+* There is a consistent hashing algorithm for routing
+* *What really is ActorSelection?*
  
